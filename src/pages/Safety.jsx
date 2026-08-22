@@ -27,19 +27,19 @@ const Safety = () => {
     ];
 
     return (
-        <div className="pt-32 pb-24 bg-white min-h-screen">
+        <div className="pt-32 pb-24 bg-[#F0E9B6] min-h-screen">
             <div className="max-w-7xl mx-auto px-6 lg:px-12">
                 <header className="mb-20 text-center space-y-6">
                     <motion.div
                         initial={{ scale: 0.9, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        className="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto shadow-sm"
+                        className="w-20 h-20 bg-[#1F6F5F]/10 text-[#1F6F5F] rounded-3xl flex items-center justify-center mx-auto shadow-sm border border-[#1F6F5F]/10"
                     >
                         <Shield className="w-10 h-10" />
                     </motion.div>
-                    <h1 className="text-5xl lg:text-6xl font-black text-black tracking-tight">Your safety is our <br />priority.</h1>
-                    <p className="text-xl text-zinc-500 font-medium max-w-2xl mx-auto">
-                        At RideDeck, we believe everyone deserves a safe and reliable ride. We've built safety into every step of the journey.
+                    <h1 className="text-5xl lg:text-6xl font-black text-[#3B3B3B] tracking-tight">Your safety is our <br /><span className="text-[#1F6F5F]">absolute priority.</span></h1>
+                    <p className="text-xl text-[#3B3B3B]/60 font-medium max-w-2xl mx-auto leading-relaxed">
+                        At RideDeck, we believe everyone deserves a safe and reliable ride. We've built safety into every step of the journey, from background checks to real-time trip monitoring.
                     </p>
                 </header>
 
@@ -48,45 +48,45 @@ const Safety = () => {
                         <motion.div
                             key={i}
                             whileHover={{ y: -5 }}
-                            className="p-10 bg-zinc-50 rounded-[3rem] border border-zinc-100 space-y-6"
+                            className="p-10 bg-white/40 rounded-[3rem] border border-[#1F6F5F]/10 space-y-6 shadow-sm"
                         >
-                            <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm">
-                                <feature.icon className="w-7 h-7 text-black" />
+                            <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-[#1F6F5F]/5">
+                                <feature.icon className="w-7 h-7 text-[#1F6F5F]" />
                             </div>
-                            <h3 className="text-2xl font-black text-black">{feature.title}</h3>
-                            <p className="text-lg text-zinc-500 font-medium leading-relaxed">{feature.desc}</p>
+                            <h3 className="text-2xl font-black text-[#3B3B3B]">{feature.title}</h3>
+                            <p className="text-lg text-[#3B3B3B]/60 font-medium leading-relaxed">{feature.desc}</p>
                         </motion.div>
                     ))}
                 </section>
 
-                <section className="bg-black text-white rounded-[4rem] p-12 lg:p-24 overflow-hidden relative">
-                    <div className="absolute top-0 right-0 w-1/2 h-full bg-emerald-500/10 blur-[120px]" />
+                <section className="bg-[#3B3B3B] text-[#F0E9B6] rounded-[4rem] p-12 lg:p-24 overflow-hidden relative shadow-2xl border border-[#F0E9B6]/10">
+                    <div className="absolute top-0 right-0 w-1/2 h-full bg-[#1F6F5F]/20 blur-[120px]" />
                     <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
                         <div className="space-y-8">
                             <h2 className="text-4xl lg:text-6xl font-black leading-tight tracking-tighter">Community <br />Guidelines</h2>
-                            <p className="text-xl text-zinc-400 font-medium leading-relaxed">
+                            <p className="text-xl text-[#F0E9B6]/40 font-medium leading-relaxed">
                                 Respect is a two-way street. We maintain a high standard of behavior for both riders and drivers to ensure a positive experience for everyone.
                             </p>
                             <ul className="space-y-4">
                                 {['Respect each other', 'Keep it clean', 'Follow the law', 'Report concerns'].map((item, idx) => (
-                                    <li key={idx} className="flex items-center gap-3 font-bold text-lg">
-                                        <CheckCircle className="w-6 h-6 text-emerald-500" />
+                                    <li key={idx} className="flex items-center gap-3 font-black text-lg">
+                                        <CheckCircle className="w-6 h-6 text-[#6FCF97]" />
                                         {item}
                                     </li>
                                 ))}
                             </ul>
                         </div>
-                        <div className="bg-zinc-900 rounded-[3rem] p-10 border border-zinc-800 shadow-2xl">
+                        <div className="bg-[#F0E9B6]/5 rounded-[3rem] p-10 border border-[#F0E9B6]/10 shadow-2xl backdrop-blur-xl">
                             <div className="flex items-center gap-4 mb-8">
-                                <div className="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center">
-                                    <Heart className="w-6 h-6 text-white" />
+                                <div className="w-12 h-12 bg-[#1F6F5F] rounded-full flex items-center justify-center shadow-xl">
+                                    <Heart className="w-6 h-6 text-[#F0E9B6]" />
                                 </div>
-                                <h4 className="text-xl font-bold">Safety Commitment</h4>
+                                <h4 className="text-xl font-black text-[#F0E9B6]">Safety Commitment</h4>
                             </div>
-                            <p className="text-zinc-400 font-medium leading-relaxed italic">
+                            <p className="text-[#F0E9B6]/60 font-medium leading-relaxed italic text-lg">
                                 "We are committed to continuous improvement. We listen to feedback, learn from every trip, and innovate new features to keep our community safe."
                             </p>
-                            <p className="mt-8 text-sm font-bold text-[#75C058] uppercase tracking-widest">— RideDeck Safety Team</p>
+                            <p className="mt-8 text-xs font-black text-[#6FCF97] uppercase tracking-[0.25em]">— RideDeck Safety Team</p>
                         </div>
                     </div>
                 </section>

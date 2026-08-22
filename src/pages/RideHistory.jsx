@@ -84,16 +84,16 @@ const RideHistory = () => {
 
   const getStatusBadge = (status) => {
     const styles = {
-      completed: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+      completed: 'bg-[#6FCF97]/10 text-[#1F6F5F] border-[#6FCF97]/20',
       cancelled: 'bg-rose-50 text-rose-500 border-rose-100',
       searching: 'bg-amber-50 text-amber-600 border-amber-100',
       negotiating: 'bg-blue-50 text-blue-600 border-blue-100',
       booked: 'bg-indigo-50 text-indigo-600 border-indigo-100',
       arrived: 'bg-purple-50 text-purple-600 border-purple-100',
       started: 'bg-cyan-50 text-cyan-600 border-cyan-100',
-      scheduled: 'bg-zinc-50 text-zinc-600 border-zinc-100',
+      scheduled: 'bg-[#F0E9B6]/40 text-[#3B3B3B]/40 border-[#1F6F5F]/10',
     };
-    return styles[status] || 'bg-zinc-50 text-zinc-600 border-zinc-100';
+    return styles[status] || 'bg-[#F0E9B6]/40 text-[#3B3B3B]/40 border-[#1F6F5F]/10';
   };
 
   const isActiveCancellable = (status) => ['searching', 'negotiating', 'booked'].includes(status);
@@ -104,23 +104,23 @@ const RideHistory = () => {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: index * 0.05 }}
       className={`p-8 rounded-[32px] border transition-all group cursor-pointer relative overflow-hidden ${isActive
-          ? 'bg-amber-50/30 border-amber-200 hover:shadow-2xl hover:shadow-amber-500/10'
-          : 'bg-zinc-50/50 border-zinc-100 hover:bg-white hover:shadow-2xl hover:shadow-black/5'
+          ? 'bg-[#1F6F5F]/5 border-[#1F6F5F]/20 hover:shadow-2xl hover:shadow-[#1F6F5F]/10'
+          : 'bg-white/40 border-[#1F6F5F]/5 hover:bg-white/60 hover:shadow-2xl hover:shadow-[#1F6F5F]/5'
         }`}
     >
       {/* Decorative mesh */}
-      <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl pointer-events-none ${isActive ? 'bg-amber-400/10' : 'bg-[#75C058]/5'
+      <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl pointer-events-none ${isActive ? 'bg-[#1F6F5F]/10' : 'bg-[#1F6F5F]/5'
         }`} />
       <div className="flex flex-col md:flex-row justify-between gap-6">
         <div className="flex-1 space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                <Calendar className="h-5 w-5 text-black" />
+                <Calendar className="h-5 w-5 text-[#1F6F5F]" />
               </div>
               <div>
-                <p className="font-bold text-black">{new Date(ride.createdAt).toLocaleDateString()}</p>
-                <p className="text-xs text-zinc-400 font-bold uppercase tracking-widest">
+                <p className="font-black text-[#3B3B3B]">{new Date(ride.createdAt).toLocaleDateString()}</p>
+                <p className="text-[10px] text-[#3B3B3B]/40 font-black uppercase tracking-widest">
                   {new Date(ride.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </p>
               </div>
@@ -129,24 +129,24 @@ const RideHistory = () => {
               <span className={`px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-widest border ${getStatusBadge(ride.status)}`}>
                 {ride.status}
               </span>
-              <span className="md:hidden text-xl font-bold text-black">₹{ride.fare}</span>
+              <span className="md:hidden text-xl font-black text-[#1F6F5F]">₹{ride.fare}</span>
             </div>
           </div>
 
           <div className="space-y-4 relative">
-            <div className="absolute left-[7px] top-[8px] bottom-[8px] w-[1px] bg-zinc-200" />
+            <div className="absolute left-[7px] top-[8px] bottom-[8px] w-[1px] bg-[#1F6F5F]/10" />
             <div className="flex gap-4 relative">
-              <div className="w-4 h-4 bg-black rounded-full mt-1 z-10 border-4 border-zinc-50" />
+              <div className="w-4 h-4 bg-[#1F6F5F] rounded-full mt-1 z-10 border-4 border-[#F0E9B6]" />
               <div>
-                <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Pickup</p>
-                <p className="font-bold text-black line-clamp-1">{ride.pickup?.address}</p>
+                <p className="text-[10px] font-black text-[#3B3B3B]/40 uppercase tracking-widest">Pickup</p>
+                <p className="font-bold text-[#3B3B3B] line-clamp-1">{ride.pickup?.address}</p>
               </div>
             </div>
             <div className="flex gap-4 relative">
-              <div className="w-4 h-4 bg-black rounded-sm mt-1 z-10 border-4 border-zinc-50" />
+              <div className="w-4 h-4 bg-rose-500 rounded-sm mt-1 z-10 border-4 border-[#F0E9B6]" />
               <div>
-                <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">Dropoff</p>
-                <p className="font-bold text-black line-clamp-1">{ride.dropoff?.address}</p>
+                <p className="text-[10px] font-black text-[#3B3B3B]/40 uppercase tracking-widest">Dropoff</p>
+                <p className="font-bold text-[#3B3B3B] line-clamp-1">{ride.dropoff?.address}</p>
               </div>
             </div>
           </div>
@@ -154,7 +154,7 @@ const RideHistory = () => {
 
         <div className="flex flex-row md:flex-col justify-between items-end md:w-36 gap-3">
           <div className="hidden md:block text-right">
-            <p className="text-2xl font-bold text-black">₹{ride.fare}</p>
+            <p className="text-2xl font-black text-[#1F6F5F]">₹{ride.fare}</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap justify-end">
             {(user.role === 'rider' ? ride.driverRating : ride.riderRating) && (
@@ -185,26 +185,26 @@ const RideHistory = () => {
   );
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-12 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F0E9B6] pt-24 pb-12 px-6 lg:px-12">
       <div className="max-w-4xl mx-auto space-y-8">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="flex items-center gap-4">
-            <button onClick={() => navigate(-1)} className="p-3 bg-zinc-100 hover:bg-zinc-200 rounded-2xl transition-all md:hidden">
-              <ArrowLeft className="h-6 w-6 text-black" />
+            <button onClick={() => navigate(-1)} className="p-3 bg-white/40 hover:bg-white/60 rounded-2xl transition-all md:hidden border border-[#1F6F5F]/10">
+              <ArrowLeft className="h-6 w-6 text-[#1F6F5F]" />
             </button>
             <div>
-              <h1 className="text-5xl font-black text-black tracking-tighter">Your <span className="text-[#75C058]">Activity</span></h1>
-              <p className="text-zinc-500 font-bold mt-1">Review your journey chronicles</p>
+              <h1 className="text-5xl font-black text-[#3B3B3B] tracking-tighter">Your <span className="text-[#1F6F5F]">Activity</span></h1>
+              <p className="text-[#3B3B3B]/40 font-bold mt-1">Review your journey chronicles</p>
             </div>
           </div>
-          <div className="flex bg-zinc-100 p-1.5 rounded-[20px]">
+          <div className="flex bg-white/40 p-1.5 rounded-[20px] border border-[#1F6F5F]/10">
             {['all', 'completed', 'cancelled'].map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-6 py-2.5 rounded-[16px] text-sm font-black capitalize transition-all ${filter === f ? 'bg-black text-white shadow-lg' : 'text-zinc-500 hover:text-black'}`}
+                className={`px-6 py-2.5 rounded-[16px] text-sm font-black capitalize transition-all ${filter === f ? 'bg-[#1F6F5F] text-[#F0E9B6] shadow-lg' : 'text-[#3B3B3B]/40 hover:text-[#1F6F5F]'}`}
               >
                 {f}
               </button>
@@ -216,24 +216,24 @@ const RideHistory = () => {
         <div className="space-y-6">
           {loading && page === 1 ? (
             <div className="flex justify-center py-12">
-              <div className="h-8 w-8 border-4 border-black border-t-transparent rounded-full animate-spin" />
+              <div className="h-8 w-8 border-4 border-[#1F6F5F] border-t-transparent rounded-full animate-spin" />
             </div>
           ) : (!sortedRides || sortedRides.length === 0) ? (
-            <div className="text-center py-12 space-y-4">
-              <div className="w-16 h-16 bg-zinc-100 rounded-full flex items-center justify-center mx-auto">
-                <Clock className="h-8 w-8 text-zinc-400" />
+            <div className="text-center py-20 space-y-4 bg-white/40 rounded-[40px] border border-[#1F6F5F]/10">
+              <div className="w-16 h-16 bg-[#1F6F5F]/5 rounded-full flex items-center justify-center mx-auto">
+                <Clock className="h-8 w-8 text-[#1F6F5F]/20" />
               </div>
-              <h3 className="text-lg font-bold text-black">No trips yet</h3>
-              <p className="text-zinc-500">Your trips will appear here.</p>
+              <h3 className="text-lg font-black text-[#3B3B3B]">No trips found</h3>
+              <p className="text-[#3B3B3B]/40 font-bold">Your journey history will appear here.</p>
             </div>
           ) : (
             <>
               {/* Active Rides Section */}
               {activeRides.length > 0 && (
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3 px-4 py-3 bg-amber-50 border-l-4 border-amber-500 rounded-xl">
-                    <div className="w-2 h-2 bg-amber-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-black text-amber-700 uppercase tracking-widest">Active Rides - Cancel Available</span>
+                  <div className="flex items-center gap-3 px-4 py-3 bg-[#1F6F5F]/5 border-l-4 border-[#1F6F5F] rounded-xl">
+                    <div className="w-2 h-2 bg-[#6FCF97] rounded-full animate-pulse shadow-[0_0_8px_#6FCF97]" />
+                    <span className="text-[10px] font-black text-[#1F6F5F] uppercase tracking-[0.2em]">Active Trips</span>
                   </div>
                   {activeRides.map((ride, i) => (
                     <RideCard key={ride._id} ride={ride} index={i} isActive={true} />
@@ -244,10 +244,10 @@ const RideHistory = () => {
               {/* Past Rides Section */}
               {pastRides.length > 0 && (
                 <div className="space-y-4">
-                  {activeRides.length > 0 && (
-                    <div className="flex items-center gap-3 px-2 mt-6">
-                      <span className="text-xs font-black text-zinc-400 uppercase tracking-[0.2em]">Past Trips</span>
-                      <div className="flex-1 h-px bg-zinc-200" />
+                  {(activeRides.length > 0 || filter !== 'all') && (
+                    <div className="flex items-center gap-3 px-2 mt-10">
+                      <span className="text-[10px] font-black text-[#3B3B3B]/20 uppercase tracking-[0.2em]">Past Activity</span>
+                      <div className="flex-1 h-px bg-[#1F6F5F]/10" />
                     </div>
                   )}
                   {pastRides.map((ride, i) => (
@@ -261,12 +261,12 @@ const RideHistory = () => {
 
         {/* Load More */}
         {hasMore && !loading && (
-          <div className="text-center pt-8">
+          <div className="text-center pt-8 pb-20">
             <button
               onClick={() => setPage(p => p + 1)}
-              className="text-black font-bold hover:underline flex items-center gap-2 mx-auto"
+              className="bg-[#1F6F5F]/5 text-[#1F6F5F] px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-[#1F6F5F]/10 transition-all flex items-center gap-3 mx-auto"
             >
-              Load older activity <ArrowRight className="h-4 w-4" />
+              Load More Activity <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         )}

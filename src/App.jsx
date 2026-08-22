@@ -9,10 +9,8 @@ import Signup from './pages/Signup';
 import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 
-import RiderDashboard from './pages/RiderDashboard';
+import MainDashboard from './pages/MainDashboard';
 import DriverDashboard from './pages/DriverDashboard';
-import Intercity from './pages/Intercity';
-import Courier from './pages/Courier';
 import AdminDashboard from './pages/AdminDashboard';
 import RideHistory from './pages/RideHistory';
 import Profile from './pages/Profile';
@@ -29,14 +27,11 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Footer from './components/Footer';
 import { Toaster } from 'react-hot-toast';
 
-import Splash from './pages/onboarding/Splash';
-import LanguageSelector from './pages/onboarding/LanguageSelector';
-import IntroSlides from './pages/onboarding/IntroSlides';
 import Auth from './pages/onboarding/Auth';
 
 function AppContent() {
   const location = useLocation();
-  const hideNavFooterRoutes = ['/', '/onboarding/language', '/onboarding/intro', '/onboarding/auth', '/rider-dashboard', '/driver-dashboard', '/admin'];
+  const hideNavFooterRoutes = ['/', '/auth', '/login', '/signup', '/rider-dashboard', '/driver-dashboard', '/admin', '/main'];
 
   // Check if current path starts with any of the hidden routes (for creating robust checks)
   const shouldHideNavFooter = hideNavFooterRoutes.some(route => location.pathname === route || location.pathname.startsWith(route + '/'));
@@ -46,14 +41,11 @@ function AppContent() {
       {!shouldHideNavFooter && <Navbar />}
       <main className="flex-grow">
         <Routes>
-          <Route path="/" element={<Splash />} />
-          <Route path="/onboarding/language" element={<LanguageSelector />} />
-          <Route path="/onboarding/intro" element={<IntroSlides />} />
-          <Route path="/onboarding/auth" element={<Auth />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/auth" element={<Auth />} />
 
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/home" element={<Home />} />
 
           <Route path="/profile" element={
             <ProtectedRoute>
@@ -89,7 +81,7 @@ function AppContent() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/rider-dashboard" element={
             <ProtectedRoute allowedRoles={['rider']}>
-              <RiderDashboard />
+              <MainDashboard />
             </ProtectedRoute>
           } />
           <Route path="/driver-dashboard" element={
@@ -99,12 +91,12 @@ function AppContent() {
           } />
           <Route path="/intercity" element={
             <ProtectedRoute allowedRoles={['rider']}>
-              <Intercity />
+              <MainDashboard />
             </ProtectedRoute>
           } />
           <Route path="/courier" element={
             <ProtectedRoute allowedRoles={['rider']}>
-              <Courier />
+              <MainDashboard />
             </ProtectedRoute>
           } />
         </Routes>

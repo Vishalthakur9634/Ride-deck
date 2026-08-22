@@ -46,57 +46,57 @@ const SafetyShield = ({ rideDetails, userType = 'rider' }) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(true)}
-                className="w-14 h-14 bg-white/80 backdrop-blur-xl rounded-2xl shadow-float flex items-center justify-center text-[#75C058] hover:bg-white transition-all border border-white group"
+                className="w-14 h-14 bg-[#F0E9B6]/80 backdrop-blur-xl rounded-2xl shadow-float flex items-center justify-center text-[#1F6F5F] hover:bg-[#F0E9B6] transition-all border border-[#1F6F5F]/10 group"
             >
-                <Shield className="w-7 h-7 group-hover:fill-[#75C058]/20 transition-all" />
+                <Shield className="w-7 h-7 group-hover:fill-[#1F6F5F]/20 transition-all" />
             </motion.button>
 
             <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Safety Hub">
                 <div className="p-8 space-y-6">
-                    <div className="bg-zinc-900 p-6 rounded-[32px] text-white overflow-hidden relative">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-[#75C058]/10 rounded-full blur-3xl" />
+                    <div className="bg-[#3B3B3B] p-6 rounded-[32px] text-[#F0E9B6] overflow-hidden relative">
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-[#1F6F5F]/20 rounded-full blur-3xl" />
                         <div className="relative z-10 flex items-center gap-4">
-                            <div className="w-12 h-12 bg-[#75C058] rounded-2xl flex items-center justify-center text-white shadow-lg">
+                            <div className="w-12 h-12 bg-[#1F6F5F] rounded-2xl flex items-center justify-center text-[#F0E9B6] shadow-lg">
                                 <ShieldCheck className="w-7 h-7" />
                             </div>
                             <div>
                                 <h4 className="text-lg font-black tracking-tight">Real-time Safety</h4>
-                                <p className="text-xs text-[#75C058] font-bold uppercase tracking-widest">Active Monitoring</p>
+                                <p className="text-xs text-[#6FCF97] font-black uppercase tracking-widest">Active Monitoring</p>
                             </div>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
-                        <button onClick={handleRecord} className={`p-6 rounded-[32px] border transition-all text-left space-y-3 ${isRecording ? 'bg-rose-50 border-rose-200 ring-4 ring-rose-500/10' : 'bg-zinc-50 border-zinc-100'}`}>
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isRecording ? 'bg-rose-500 text-white animate-pulse' : 'bg-white text-zinc-400 border border-zinc-100'}`}>
+                        <button onClick={handleRecord} className={`p-6 rounded-[32px] border transition-all text-left space-y-3 ${isRecording ? 'bg-rose-50 border-rose-200 ring-4 ring-rose-500/10' : 'bg-white/40 border-[#1F6F5F]/10'}`}>
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isRecording ? 'bg-rose-500 text-white animate-pulse' : 'bg-white/40 text-[#3B3B3B]/20 border border-[#1F6F5F]/10'}`}>
                                 <Mic className="w-5 h-5" />
                             </div>
                             <div>
-                                <h4 className="font-black text-black">Record</h4>
-                                <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">{isRecording ? 'Recording...' : 'Audio Proof'}</p>
+                                <h4 className="font-black text-[#3B3B3B]">Record</h4>
+                                <p className="text-[10px] text-[#3B3B3B]/40 font-black uppercase tracking-widest">{isRecording ? 'Recording...' : 'Audio Proof'}</p>
                             </div>
                         </button>
 
-                        <button onClick={() => toast.success('Tracking shared!')} className="p-6 rounded-[32px] bg-zinc-50 border border-zinc-100 text-left space-y-3">
-                            <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-blue-500 border border-zinc-100">
+                        <button onClick={() => toast.success('Tracking shared!')} className="p-6 rounded-[32px] bg-white/40 border border-[#1F6F5F]/10 text-left space-y-3">
+                            <div className="w-10 h-10 bg-white/40 rounded-xl flex items-center justify-center text-blue-500 border border-[#1F6F5F]/10">
                                 <Share2 className="w-5 h-5" />
                             </div>
                             <div>
-                                <h4 className="font-black text-black">Share</h4>
-                                <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">Live Status</p>
+                                <h4 className="font-black text-[#3B3B3B]">Share</h4>
+                                <p className="text-[10px] text-[#3B3B3B]/40 font-black uppercase tracking-widest">Live Status</p>
                             </div>
                         </button>
                     </div>
 
-                    <div className="bg-zinc-50 rounded-[32px] p-2 border border-zinc-100">
-                        <button className="flex items-center justify-between w-full p-4 hover:bg-white rounded-2xl transition-all group">
+                    <div className="bg-white/40 rounded-[32px] p-2 border border-[#1F6F5F]/10">
+                        <button className="flex items-center justify-between w-full p-4 hover:bg-white rounded-2xl transition-all group text-left">
                             <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-indigo-500 border border-zinc-100 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                                <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-indigo-500 border border-[#1F6F5F]/10 group-hover:bg-indigo-500 group-hover:text-white transition-all">
                                     <Users className="w-5 h-5" />
                                 </div>
-                                <span className="font-bold text-black">Trusted Contacts</span>
+                                <span className="font-black text-[#3B3B3B]">Trusted Contacts</span>
                             </div>
-                            <ChevronRight className="w-4 h-4 text-zinc-300" />
+                            <ChevronRight className="w-4 h-4 text-[#3B3B3B]/20" />
                         </button>
                     </div>
 
@@ -138,4 +138,3 @@ const SafetyShield = ({ rideDetails, userType = 'rider' }) => {
 };
 
 export default SafetyShield;
-

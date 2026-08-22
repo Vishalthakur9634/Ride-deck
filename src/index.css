@@ -1,53 +1,112 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #75C058;
-  /* inDrive Green */
-  --color-primary-dark: #63A348;
-  --color-secondary: #FFFFFF;
-  --color-accent: #2B2B2B;
-  /* Deep Black */
-  --color-success: #75C058;
+  --color-primary: #1F6F5F;
+  --color-primary-dark: #164f43;
+  --color-accent: #6FCF97;
+  --color-secondary: #F0E9B6;
+  --color-neutral: #3B3B3B;
+  
+  --color-success: #6FCF97;
   --color-warning: #FFC043;
   --color-danger: #FF5252;
-  --color-text-main: #1D1D1D;
-  --color-text-muted: #8E8E8E;
-  --color-bg-main: #F2F2F2;
+  
+  --color-text-main: #3B3B3B;
+  --color-text-muted: #666666;
+  --color-bg-main: #F0E9B6;
 
-  --shadow-premium: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.12);
+  --shadow-premium: 0 4px 20px rgba(31, 111, 95, 0.1);
+  --shadow-float: 0 10px 40px rgba(31, 111, 95, 0.15);
 
   --radius-xl: 16px;
   --radius-2xl: 24px;
 
   @keyframes pulse-slow {
-
-    0%,
-    100% {
-      opacity: 0.4;
-    }
-
-    50% {
-      opacity: 0.8;
-    }
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
   }
 
   @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
 
-    0%,
-    100% {
-      transform: translateY(0);
-    }
+  /* Map marker animations */
+  @keyframes marker-ping {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
 
-    50% {
-      transform: translateY(-10px);
-    }
+  @keyframes marker-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes driver-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(31, 111, 95, 0.5); }
+    50% { box-shadow: 0 0 0 12px rgba(31, 111, 95, 0); }
+  }
+
+  /* Offer card entrance */
+  @keyframes offer-slide-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes offer-slide-up {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Countdown ring */
+  @keyframes countdown-ring {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: 283; }
+  }
+
+  /* Route draw animation */
+  @keyframes route-draw {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Ripple for CTAs */
+  @keyframes ripple {
+    0% { transform: scale(0); opacity: 0.6; }
+    100% { transform: scale(4); opacity: 0; }
+  }
+
+  /* Shimmer for skeleton loaders */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Glow pulse for online indicator */
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(111, 207, 151, 0.8); }
+    50% { opacity: 0.7; box-shadow: 0 0 16px rgba(111, 207, 151, 1); }
+  }
+
+  /* Fallback connecting animation */
+  @keyframes connecting-dots {
+    0%, 20% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
   }
 
   --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-bounce-slow: bounce-slow 3s ease-in-out infinite;
+  --animate-marker-ping: marker-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-marker-float: marker-float 2s ease-in-out infinite;
+  --animate-driver-pulse: driver-pulse 2s ease-in-out infinite;
+  --animate-offer-slide-in: offer-slide-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-offer-slide-up: offer-slide-up 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.5s infinite linear;
 }
 
+/* ===================== PREMIUM THEME ===================== */
 [data-theme='premium'] {
   --color-bg-main: #0A0A0A;
   --color-text-main: #FFFFFF;
@@ -57,69 +116,20 @@
   --glass-border: rgba(255, 255, 255, 0.1);
 }
 
-[data-theme='premium'] body {
-  background-color: var(--color-bg-main);
-  color: var(--color-text-main);
-}
-
-[data-theme='premium'] .glass {
-  background: var(--glass-bg);
-  border-color: var(--glass-border);
-  backdrop-filter: blur(20px);
-}
-
-[data-theme='premium'] .indrive-card {
-  background: #18181B;
-  border-color: #27272A;
-  color: white;
-}
-
+[data-theme='premium'] body { background-color: #0A0A0A; color: #fff; }
+[data-theme='premium'] .glass { background: rgba(24, 24, 27, 0.8); border-color: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); }
+[data-theme='premium'] .indrive-card { background: #18181B; border-color: #27272A; color: white; }
 [data-theme='premium'] .indrive-card h1,
 [data-theme='premium'] .indrive-card h2,
 [data-theme='premium'] .indrive-card h3,
 [data-theme='premium'] .indrive-card h4,
-[data-theme='premium'] .indrive-card p {
-  color: white;
+[data-theme='premium'] .indrive-card p { color: white; }
+[data-theme='premium'] input, [data-theme='premium'] textarea {
+  background: #27272A !important; color: white !important; border-color: #3F3F46 !important;
 }
 
-[data-theme='premium'] input,
-[data-theme='premium'] textarea {
-  background: #27272A !important;
-  color: white !important;
-  border-color: #3F3F46 !important;
-}
-
-/* Global Transition */
-* {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.shadow-float {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-.indrive-input {
-  @apply bg-[#F2F2F2] border-none rounded-2xl px-5 py-4 text-[#1D1D1D] font-bold outline-none focus:ring-2 ring-[#75C058] transition-all placeholder:text-[#8E8E8E];
-}
-
-.indrive-btn {
-  @apply bg-[#1D1D1D] text-white font-black py-5 rounded-[24px] shadow-lg hover:bg-[#2B2B2B] active:scale-[0.98] transition-all text-xl tracking-tight;
-}
+/* ===================== GLOBAL ===================== */
+* { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
 
 body {
   background-color: var(--color-bg-main);
@@ -129,17 +139,167 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* Typography Overrides */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
+  color: #1F6F5F;
 }
 
-/* Map specific overrides */
+/* ===================== GLASS SYSTEM ===================== */
+.glass {
+  background: rgba(240, 233, 182, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(31, 111, 95, 0.15);
+}
+
+.glass-dark {
+  background: rgba(31, 111, 95, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(111, 207, 151, 0.2);
+}
+
+.glass-black {
+  background: rgba(59, 59, 59, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(240, 233, 182, 0.1);
+}
+
+/* ===================== MAP MARKERS ===================== */
+.driver-marker-container {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.driver-marker-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(31, 111, 95, 0.3);
+  animation: marker-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.driver-marker-inner {
+  position: absolute;
+  inset: 4px;
+  background: #1F6F5F;
+  border-radius: 50%;
+  border: 2.5px solid #F0E9B6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: driver-pulse 2s ease-in-out infinite;
+  box-shadow: 0 4px 12px rgba(31, 111, 95, 0.4);
+}
+
+.pickup-marker {
+  width: 14px;
+  height: 14px;
+  background: #1F6F5F;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(31, 111, 95, 0.5);
+  animation: marker-float 2s ease-in-out infinite;
+}
+
+.dropoff-marker {
+  width: 14px;
+  height: 14px;
+  background: #FF5252;
+  border-radius: 3px;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(255, 82, 82, 0.5);
+  animation: marker-float 2s ease-in-out infinite;
+}
+
+/* ===================== OFFER CARDS ===================== */
+.offer-card-enter {
+  animation: offer-slide-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ===================== SKELETON ===================== */
+.skeleton {
+  background: linear-gradient(90deg, rgba(31,111,95,0.06) 25%, rgba(31,111,95,0.12) 50%, rgba(31,111,95,0.06) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 12px;
+}
+
+/* ===================== UI UTILITIES ===================== */
+.shadow-float {
+  box-shadow: 0 20px 60px rgba(31, 111, 95, 0.15), 0 4px 20px rgba(31, 111, 95, 0.08);
+}
+
+.shadow-float-dark {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.indrive-input {
+  @apply bg-white/50 border border-[#1F6F5F]/10 rounded-2xl px-5 py-4 text-[#3B3B3B] font-bold outline-none focus:ring-2 ring-[#1F6F5F]/30 transition-all placeholder:text-[#666666]/50;
+}
+
+.indrive-btn {
+  @apply bg-[#1F6F5F] text-[#F0E9B6] font-black py-5 rounded-[24px] shadow-lg hover:bg-[#164f43] active:scale-[0.98] transition-all text-xl tracking-tight;
+}
+
+/* Online status dot */
+.online-dot {
+  width: 10px;
+  height: 10px;
+  background: #6FCF97;
+  border-radius: 50%;
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* No scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Ripple button effect */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-ripple:active::after {
+  width: 200%;
+  height: 200%;
+  opacity: 0;
+}
+
+/* Connecting dots (fallback indicator) */
+.connecting-dot:nth-child(1) { animation: connecting-dots 1.4s 0s infinite; }
+.connecting-dot:nth-child(2) { animation: connecting-dots 1.4s 0.2s infinite; }
+.connecting-dot:nth-child(3) { animation: connecting-dots 1.4s 0.4s infinite; }
+
+/* ===================== MAP OVERRIDES ===================== */
 .leaflet-container {
   font-family: 'Inter', sans-serif !important;
+  background: #e8e0c8 !important;
 }
+
+.leaflet-control-zoom a {
+  background: #F0E9B6 !important;
+  color: #1F6F5F !important;
+  border-color: rgba(31, 111, 95, 0.2) !important;
+  font-weight: 900 !important;
+}
+
+.leaflet-routing-container { display: none !important; }
+
+/* Smooth tile loading */
+.leaflet-tile { filter: saturate(0.9) brightness(1.02); }
